@@ -2,6 +2,8 @@
 
 A private local-first Expo app for remembering gifts across relationships.
 
+![Gift Tracker in the browser](docs/preview.jpg)
+
 ## First-slice contract
 
 - keep a small local list of people
@@ -17,10 +19,12 @@ This slice intentionally has no account, backend, contacts permission, camera pe
 
 The authoritative regift protection is explicit provenance (`sourceGiftId`), not fuzzy text similarity. Similarity may be advisory later but must not silently rewrite gift history.
 
-The legacy AsyncStorage key is intentionally preserved so repository migration does not strand local history. Store/release scaffolding remains owned by `expo-template`.
+The AsyncStorage key predates this repository and stays, so that stored gifts are not lost.
 
-## Local checks
+## Development
 
 ```sh
-bun run verify
+bun install
+bun run start   # Expo development server
+bun run verify  # tests, type check and web build
 ```
